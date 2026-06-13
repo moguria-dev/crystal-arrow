@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#10094a" />
+  <title>Crystal Arrow Escape</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell" id="app">
+    <section class="screen start-screen active" id="startScreen" aria-label="Start screen">
+      <div class="bg-orbs"></div>
+      <div class="top-pill" id="bestLevel">BEST LV 1</div>
+      <h1>Crystal<br><span>Arrow Escape</span></h1>
+      <div class="hero-board" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="mini-tile purple">↑</div>
+        <div class="mini-tile cyan">→</div>
+        <div class="mini-tile gold">↓</div>
+        <div class="mini-tile green">←</div>
+      </div>
+      <p class="tagline">Tap blocks. Clear the board!</p>
+      <button class="primary-btn" id="playBtn">PLAY</button>
+      <div class="start-features">
+        <span>⚡ Tap only</span><span>♾️ Infinite</span><span>✨ Combo</span>
+      </div>
+    </section>
+
+    <section class="screen game-screen" id="gameScreen" aria-label="Game screen">
+      <div class="game-top">
+        <button class="icon-btn" id="pauseBtn" aria-label="Pause">Ⅱ</button>
+        <div class="level-wrap">
+          <div class="level-label" id="levelLabel">LEVEL 1</div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="stars"><span>★</span><span>★</span><span>★</span></div>
+        </div>
+        <button class="coin-pill" id="coinPill" type="button" aria-label="Open coin shop"><span>🪙</span><b id="coinCount">0</b></button>
+      </div>
+
+      <div class="remaining-pill">残り <b id="remainingCount">0</b></div>
+      <div class="combo-badge" id="comboBadge">COMBO<br><b>x2</b></div>
+
+      <div class="board-wrap">
+        <div class="exit-arrow exit-up">↑</div>
+        <div class="exit-arrow exit-right">→</div>
+        <div class="exit-arrow exit-down">↓</div>
+        <div class="exit-arrow exit-left">←</div>
+        <div class="crystal-cluster cluster-l"></div>
+        <div class="crystal-cluster cluster-r"></div>
+        <div class="board" id="board"></div>
+      </div>
+
+      <div class="bottom-actions">
+        <button class="tool-btn" id="undoBtn"><span>↶</span><b>UNDO</b></button>
+        <button class="tool-btn" id="hintBtn"><span>💡</span><b>HINT</b></button>
+        <button class="tool-btn" id="shuffleBtn"><span>⇄</span><b>SHUFFLE</b></button>
+      </div>
+    </section>
+
+    <section class="screen clear-screen" id="clearScreen" aria-label="Clear screen">
+      <div class="clear-card">
+        <div class="burst">✦</div>
+        <h2>Excellent!</h2>
+        <div class="clear-stars"><span>★</span><span>★</span><span>★</span></div>
+        <p class="reward">+<b id="rewardCoins">60</b> coins</p>
+        <p class="reward-detail" id="rewardDetail">Clear +30 / Perfect +20</p>
+        <button class="primary-btn" id="nextBtn">NEXT LEVEL</button>
+        <button class="ghost-btn" id="replayBtn">REPLAY</button>
+      </div>
+    </section>
+
+    <section class="screen result-screen" id="resultScreen" aria-label="Result screen">
+      <div class="result-card">
+        <div class="trophy">🏆</div>
+        <h2>Puzzle Master!</h2>
+        <p>Run summary. Keep climbing levels!</p>
+        <div class="score-grid">
+          <div><small>COINS</small><b id="finalCoins">0</b></div>
+          <div><small>TIME</small><b id="finalTime">00:45</b></div>
+        </div>
+        <div class="ad-slot">AD SPACE<br><small>Result screen monetization area</small></div>
+        <div class="coin-shop-card">
+          <div><b>COIN SHOP</b><small>Skins / boosters / ad reward coming soon</small></div>
+          <button class="shop-mini-btn" id="shopBtn" type="button">OPEN</button>
+        </div>
+        <button class="primary-btn" id="againBtn">PLAY AGAIN</button>
+      </div>
+    </section>
+
+
+
+    <div class="modal-overlay" id="pauseOverlay" aria-hidden="true">
+      <div class="modal-card pause-card" role="dialog" aria-modal="true" aria-label="Pause menu">
+        <button class="modal-close" id="pauseCloseBtn" type="button" aria-label="Resume">×</button>
+        <div class="pause-icon">Ⅱ</div>
+        <h2>Paused</h2>
+        <p>Take a breath. Your puzzle is saved here.</p>
+        <button class="primary-btn modal-primary" id="resumeBtn" type="button">RESUME</button>
+        <button class="modal-action" id="restartBtn" type="button">RESTART LEVEL</button>
+        <button class="modal-action danger" id="quitBtn" type="button">QUIT TO TITLE</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="shopOverlay" aria-hidden="true">
+      <div class="modal-card shop-card" role="dialog" aria-modal="true" aria-label="Coin shop">
+        <button class="modal-close" id="shopCloseBtn" type="button" aria-label="Close">×</button>
+        <div class="shop-gem">💎</div>
+        <h2>Coin Shop</h2>
+        <p class="shop-balance">You have <b id="shopCoinCount">0</b> coins</p>
+        <div class="shop-row"><span>+100 coins</span><b>Ad Reward</b><small>Coming soon</small></div>
+        <div class="shop-row"><span>Gold Crystal Skin</span><b>500 coins</b><small>Coming soon</small></div>
+        <div class="shop-row"><span>Space Board Theme</span><b>1500 coins</b><small>Coming soon</small></div>
+      </div>
+    </div>
+    <div class="toast" id="toast">Blocked!</div>
+    <canvas id="confetti"></canvas>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

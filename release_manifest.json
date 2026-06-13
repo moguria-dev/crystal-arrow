@@ -1,0 +1,123 @@
+{
+  "project_name": "SunGames v2",
+  "step_name": "v1.2 Pause & Coin Utility Implementation ZIP",
+  "game_title": "Crystal Arrow Escape v1.2",
+  "game_slug": "crystal-arrow-escape",
+  "repository": "",
+  "branch": "",
+  "pr_number": "",
+  "pr_url": "",
+  "target_branch": "",
+  "changed_files": [
+    "index.html",
+    "style.css",
+    "script.js",
+    "README.md",
+    "RELEASE_HANDOFF.md",
+    "release_manifest.json",
+    "screenshots/start_screen_375.png",
+    "screenshots/play_initial_375.png",
+    "screenshots/play_mid_375.png",
+    "screenshots/play_success_375.png",
+    "screenshots/result_screen_375.png",
+    "screenshots/pause_menu_375.png",
+    "screenshots/coin_shop_375.png",
+    "screenshots/start_screen_390.png",
+    "screenshots/play_initial_390.png",
+    "screenshots/play_mid_390.png",
+    "screenshots/play_success_390.png",
+    "screenshots/result_screen_390.png",
+    "screenshots/pause_menu_390.png",
+    "screenshots/coin_shop_390.png",
+    "screenshots/start_screen_430.png",
+    "screenshots/play_initial_430.png",
+    "screenshots/play_mid_430.png",
+    "screenshots/play_success_430.png",
+    "screenshots/result_screen_430.png",
+    "screenshots/pause_menu_430.png",
+    "screenshots/coin_shop_430.png"
+  ],
+  "local_check_method": "Open index.html directly or run python3 -m http.server 8000 and open http://localhost:8000. Play Level 1-3 tutorials, then Level 4+ generated infinite mode. Check pause menu and coin-tool costs after Level 4.",
+  "test_notes": "Playwright inline-render screenshots captured start_screen, play_initial, play_mid, play_success, result_screen, pause_menu, and coin_shop at 375px, 390px, and 430px. A scripted generator check confirmed Level 4-300 are solvable with 0 failures. Interaction smoke checks confirmed Level 4 coin gating, pause Resume / Restart / Quit behavior, and tutorial free tool labels.",
+  "known_limitations": "No sound/haptics, no real ad SDK, no analytics hooks, and Coin Shop is a placeholder UI. Generated levels are solvable and difficulty-scored, but handcrafted levels can still provide better peak puzzle feel.",
+  "release_notes": "v1.2 changes the top-left pause button from an end/result shortcut into a proper pause modal. It also adds coin utility: tutorial tools are free, Level 4+ Hint costs 25, Shuffle costs 50, Undo is free once then 10 coins, and insufficient coins show a toast. Result screen includes a Coin Shop placeholder and coin pill + opens the shop modal.",
+  "qa": {
+    "asset_qa": {
+      "decision": "PASS",
+      "score": "95/100",
+      "checked_items": [
+        "CSS-rendered crystal blocks",
+        "CSS/SVG-like text arrows",
+        "CSS backgrounds and glow effects",
+        "CSS modal overlays",
+        "No transparent PNG gameplay assets",
+        "No checkerboard, matte, or fringe risk in interactive assets"
+      ],
+      "critical_issues": [],
+      "fixed_issues": [
+        "Top-left pause button no longer ends the run directly; it opens a pause modal.",
+        "Coins now have utility through tool costs after tutorial levels.",
+        "Result screen now includes a Coin Shop placeholder card.",
+        "Coin pill now has a + affordance and opens Coin Shop."
+      ],
+      "remaining_minor_issues": [
+        "Visual style is strong for a browser MVP, but native-app-level sound/haptics are not included."
+      ]
+    },
+    "visual_qa": {
+      "decision": "PASS",
+      "score": "92/100",
+      "checked_widths": [
+        "375px",
+        "390px",
+        "430px"
+      ],
+      "checked_screens": [
+        "start_screen",
+        "play_initial",
+        "play_mid",
+        "play_success",
+        "result_screen",
+        "pause_menu",
+        "coin_shop"
+      ],
+      "critical_issues": [],
+      "fixed_issues": [
+        "375px pause modal fits within safe area and has clear Resume / Restart / Quit actions.",
+        "375px coin shop modal fits within safe area.",
+        "Bottom controls remain visible and tappable at 375px with cost labels.",
+        "Generated Level 4 board fits the 5x5 grid at all checked widths."
+      ],
+      "remaining_minor_issues": [
+        "The coin shop is intentionally placeholder-only.",
+        "Modal backdrop strongly dims the game board; acceptable for pause/shop clarity."
+      ]
+    },
+    "generator_qa": {
+      "decision": "PASS",
+      "checked_range": "Level 4-300",
+      "unsolvable_count": 0,
+      "method": "Generated each level with seed salt 0 and validated with internal solver."
+    },
+    "interaction_qa": {
+      "decision": "PASS",
+      "checked_items": [
+        "Level 4 Hint with 0 coins shows Need 25 coins toast.",
+        "Pause opens modal instead of ending run.",
+        "Resume closes modal.",
+        "Restart Level keeps current level and restarts board.",
+        "Quit to Title returns to start screen.",
+        "Tutorial levels display FREE tool labels."
+      ]
+    },
+    "alpha_check": "PASS",
+    "fringe_check": "PASS",
+    "matte_check": "PASS",
+    "safe_area_check": "PASS",
+    "tap_target_check": "PASS",
+    "state_transition_check": "PASS",
+    "overall_visual_polish": "PASS",
+    "overall": "PASS"
+  },
+  "next_step": "Step 6 release judgement / Daily Challenge, analytics, sound, and skin economy planning"
+}
